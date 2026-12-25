@@ -57,6 +57,25 @@ Aynı 400 satırlık test verisinde:
 
 Model, tüketimin çok düşük olduğu ilk senaryoda yaklaşık 2 kWh fazla tahmin yapmaktadır.
 
+## Değerlendirme soruları
+
+Daha ayrıntılı cevaplar: [`CEVAPLAR.md`](CEVAPLAR.md)
+
+**1. Bu problem neden bir regresyon problemidir?**
+Tahmin edilen değer, yani günlük enerji tüketimi (kWh), sürekli bir sayıdır. Sınıflandırmada ise çıktı "düşük / yüksek" gibi sınırlı sayıda kategoriden biri olurdu. Bu yüzden çıkışta tek nöron ve doğrusal aktivasyon kullanılmıştır.
+
+**2. MSE ve MAE kayıp fonksiyonları arasındaki fark nedir?**
+MSE hataların karelerinin, MAE ise mutlak değerlerinin ortalamasını alır. MSE'nin birimi kWh², MAE'ninki kWh'tir; bu nedenle MAE'yi yorumlamak daha kolaydır.
+
+**3. Hangi kayıp fonksiyonu büyük tahmin hatalarına karşı daha duyarlıdır?**
+MSE. Hata 1 kWh'ten 10 kWh'e çıkarsa MSE'ye katkısı 1'den 100'e, MAE'ye katkısı 1'den 10'a çıkar. MAE bu yüzden aykırı değerlere daha dayanıklıdır.
+
+**4. Optimizer ve kayıp fonksiyonu arasındaki fark nedir?**
+Kayıp fonksiyonu modelin ne kadar yanıldığını ölçer (MSE, MAE). Optimizer ise bu hatayı azaltmak için ağırlıkların nasıl güncelleneceğini belirler (Adam, öğrenme oranı 0,001).
+
+**5. Modeli kaydetmenin ve yeniden yüklemenin avantajları nelerdir?**
+Eğitim tekrarlanmaz, model başka bir bilgisayarda veya uygulamada kullanılabilir, aynı girdiye aynı tahmin üretilir ve eğitime kalınan yerden devam edilebilir. Yeni verilerin doğru dönüştürülmesi için ölçeklendirme nesnesi de modelle birlikte kaydedilmelidir.
+
 ## Çalıştırma
 
 ```bash
