@@ -1,0 +1,8 @@
+tensorflow
+keras>=3
+numpy
+pandas
+scikit-learn==1.10.0
+matplotlib
+joblib
+jupyter
